@@ -38,7 +38,7 @@ jobs:
       # Setup Node.js for MyST CLI
       - uses: actions/setup-node@v4
         with:
-          node-version: 18.x
+          node-version: 24.x
       - name: Install MyST
         run: npm install -g mystmd
       - name: Build HTML Assets
