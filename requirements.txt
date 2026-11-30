@@ -1,5 +1,11 @@
 papermill
+numpy
 pandas
+Pillow>=12.1
+opencv-python-headless
+requests
+seaborn
+nbclient
 scikit-learn
 matplotlib
 ipython 
