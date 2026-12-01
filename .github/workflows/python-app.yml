@@ -14,6 +14,10 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      # Several notebooks query the same public Wikidata endpoints. Running the
+      # matrix serially avoids having both jobs rate-limit each other.
+      fail-fast: false
+      max-parallel: 1
       matrix:
         python-version: ["3.12", "3.13"]
 
@@ -30,13 +34,33 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: Run all Jupyter notebooks
+        timeout-minutes: 30
         run: |
-          papermill installation.ipynb tmp.ipynb
-          papermill tp1.ipynb tmp.ipynb
-          papermill tp2.ipynb tmp.ipynb
-          rm tmp.ipynb
-          cd ./exemples/
-          papermill Examples-Visualization.ipynb tmp.ipynb
-          papermill bases.ipynb tmp.ipynb
-          rm tmp.ipynb
+          run_notebook() {
+            notebook="$1"
+            output="/tmp/$(basename "${notebook%.ipynb}")-executed.ipynb"
+
+            for attempt in 1 2; do
+              if papermill "$notebook" "$output"; then
+                return 0
+              fi
+
+              if [ "$attempt" -lt 2 ]; then
+                echo "Execution of $notebook failed; retrying in 15 seconds."
+                sleep 15
+              fi
+            done
+
+            return 1
+          }
+
+          for notebook in \
+            installation.ipynb \
+            tp1.ipynb \
+            tp2.ipynb \
+            exemples/Examples-Visualization.ipynb \
+            exemples/bases.ipynb
+          do
+            run_notebook "$notebook"
+          done
 
