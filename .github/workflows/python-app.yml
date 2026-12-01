@@ -35,6 +35,8 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: Run all Jupyter notebooks
         timeout-minutes: 30
+        env:
+          VISUALIZATION_FIXTURES: ${{ github.workspace }}/exemples/fixtures
         run: |
           run_notebook() {
             notebook="$1"

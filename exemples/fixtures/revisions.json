@@ -1,0 +1,13 @@
+{
+  "query": {
+    "pages": {
+      "1": {
+        "revisions": [
+          {"revid": 4, "parentid": 3, "timestamp": "2025-01-03T12:00:00Z", "comment": "Example description edit"},
+          {"revid": 3, "parentid": 2, "timestamp": "2025-01-03T09:00:00Z", "comment": "Example label edit"},
+          {"revid": 2, "parentid": 1, "timestamp": "2025-01-02T09:00:00Z", "comment": "Example statement edit"}
+        ]
+      }
+    }
+  }
+}

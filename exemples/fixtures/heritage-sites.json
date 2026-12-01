@@ -1,0 +1,17 @@
+{
+  "head": {"vars": ["heritagesite", "label", "coordinates"]},
+  "results": {
+    "bindings": [
+      {
+        "heritagesite": {"type": "uri", "value": "http://www.wikidata.org/entity/Q23172"},
+        "label": {"type": "literal", "xml:lang": "en", "value": "Mont-Saint-Michel"},
+        "coordinates": {"type": "literal", "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral", "value": "Point(-1.5114 48.6361)"}
+      },
+      {
+        "heritagesite": {"type": "uri", "value": "http://www.wikidata.org/entity/Q2946"},
+        "label": {"type": "literal", "xml:lang": "en", "value": "Palace of Versailles"},
+        "coordinates": {"type": "literal", "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral", "value": "Point(2.1204 48.8049)"}
+      }
+    ]
+  }
+}
