@@ -5,7 +5,9 @@ Approfondissement Python : Traitement de données
 * [Installation](./installation.ipynb)
 * [Notebook Jupyter 1](./tp1.ipynb)
 * [Notebook Jupyter 2](./tp2.ipynb)
+* [Projet](./projet.md)
 
+Dans le projet « Atlas visuel des villes du monde », vous réalisez en équipe de 2 à 3 personnes, en 4 h, un atlas Jupyter de 25 à 50 villes d’au moins trois pays. Vous rassemblez des données et des photographies, puis vous visualisez et interprétez les écarts de population entre les villes de votre choix. Vous créez aussi une galerie de photos regroupées selon leurs couleurs dominantes et retrouvez les trois photos les plus proches d’une photo de référence.
 
 ### Niveaux de difficulté
 Chaque TP comporte plusieurs exercices. Chaque exercice est accompagné d'une indication de niveau de difficulté:
